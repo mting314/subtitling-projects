@@ -31,9 +31,19 @@ Character colours from `sekai-story-indexer` `webapp/static/meta.json`.
 | 00:00:05 | Opening Talk | Greetings, self-intros, bumping into each other on the train |
 | 00:06:10 | Exchange Notebook | Answering Episode 77 MMJ hosts' year-end question |
 | 00:10:01 | Listener Mail | General mail (`ふつおた`) |
-| 00:19:23 | Song | VBS song |
-| 00:22:22 | Theme Mail | Theme: これで仲直りしました ("How we made up") |
+| 00:19:23 | Song | VBS song ("Touka suru Ondo") |
+| 00:22:22 | Theme Mail | Theme: これで仲直りしました ("How We Made Up") |
 | 00:32:20 | Ending | Submissions info, next episode's relay question, sign-off |
+
+## YouTube Title
+[ENG SUB] SekaRaji #78 ft. Tomomi Jiena Sumi & Kent Ito (An & Toya VAs)
+
+## YouTube Blurb
+Full English subtitles for Project SEKAI WEB Radio "SekaRaji" #78, hosted by Vivid BAD SQUAD cast members Tomomi Jiena Sumi (voice of An Shiraishi) and Kent Ito (voice of Toya Aoyagi)!
+
+The pair chat about awkwardly bumping into each other on the train, Kent's chaotic pillow setup and crane game adventures at his old Shinjuku Taito Station part-time job (a true Toya sync moment), stray cat destiny, and listener stories for the "How We Made Up" theme corner — including VBS's unspoken rules for TikTok filming and Photoshopping absent members into group photos.
+
+Original video: https://www.youtube.com/watch?v=MTAKEOzS5Ac
 
 ## Transcription Command (`gemini-4-carbon`)
 
