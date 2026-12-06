@@ -17,9 +17,9 @@ Video File: Sekaraji Ep 78.mkv
 Video AR Mode: 4
 Video AR Value: 1.777778
 Video Zoom Percent: 1.000000
-Scroll Position: 3
-Active Line: 21
-Video Position: 1824
+Scroll Position: 39
+Active Line: 50
+Video Position: 3396
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
@@ -39,35 +39,35 @@ Dialogue: 0,0:00:27.70,0:00:34.90,Kent Ito,host,0,0,0,,I wonder how long it's be
 Dialogue: 0,0:00:34.01,0:00:36.00,Tomomi Jiena Sumi,host,0,0,0,,Right?
 Dialogue: 0,0:00:34.90,0:00:36.00,Kent Ito,host,0,0,0,,I wonder when it was.
 Dialogue: 0,0:00:36.00,0:00:40.20,Tomomi Jiena Sumi,host,0,0,0,,It feels like we do it often,\Nbut it also feels like it's been a while.
-Dialogue: 0,0:00:39.50,0:00:41.30,Kent Ito,host,0,0,0,,Exactly.
-Dialogue: 0,0:00:40.20,0:00:41.30,Tomomi Jiena Sumi,host,0,0,0,,I don't remember a thing.
-Dialogue: 0,0:00:41.30,0:00:43.00,Kent Ito,host,0,0,0,,Not a single thing.
+Dialogue: 0,0:00:39.50,0:00:41.07,Kent Ito,host,0,0,0,,Exactly.
+Dialogue: 0,0:00:40.20,0:00:41.07,Tomomi Jiena Sumi,host,0,0,0,,I don't remember a thing.
+Dialogue: 0,0:00:41.07,0:00:43.00,Kent Ito,host,0,0,0,,Not a single thing.
 Dialogue: 0,0:00:43.00,0:00:47.40,Kent Ito,host,0,0,0,,Actually, completely unrelated to work,\Nwe ran into each other on the train once.
-Dialogue: 0,0:00:47.40,0:00:50.20,Tomomi Jiena Sumi,host,0,0,0,,Oh, right! I was so surprised when we passed each other.
+Dialogue: 0,0:00:47.40,0:00:49.70,Tomomi Jiena Sumi,host,0,0,0,,Oh, right! I was so surprised when we passed each other.
 Dialogue: 0,0:00:48.65,0:00:49.70,Kent Ito,host,0,0,0,,Yeah.
 Dialogue: 0,0:00:49.70,0:00:53.60,Kent Ito,host,0,0,0,,I was shocked. Since it was so sudden and random,
 Dialogue: 0,0:00:53.60,0:00:55.60,Kent Ito,host,0,0,0,,I just blurted out a greeting.
 Dialogue: 0,0:00:55.60,0:00:58.60,Kent Ito,host,0,0,0,,Then I immediately regretted it,\Nlike, "Oh, sorry for bothering you."
 Dialogue: 0,0:00:58.60,0:01:00.85,Tomomi Jiena Sumi,host,0,0,0,,No, no, no. We were right near the doors,
-Dialogue: 0,0:01:00.85,0:01:05.10,Tomomi Jiena Sumi,host,0,0,0,,so it was just a quick "Oh!" and then you were gone like the wind.
+Dialogue: 0,0:01:00.85,0:01:04.60,Tomomi Jiena Sumi,host,0,0,0,,so it was just a quick "Oh!" and then you were gone like the wind.
 Dialogue: 0,0:01:02.74,0:01:04.01,Kent Ito,host,0,0,0,,Right, right.
 Dialogue: 0,0:01:04.60,0:01:11.00,Kent Ito,host,0,0,0,,And we were both probably riding\Nwith colleagues or people from work.
-Dialogue: 0,0:01:07.92,0:01:09.33,Tomomi Jiena Sumi,host,0,0,0,,Yeah, that's true.
-Dialogue: 0,0:01:09.92,0:01:11.00,Tomomi Jiena Sumi,host,0,0,0,,Mm-hmm, mm-hmm.
+Dialogue: 0,0:01:07.92,0:01:09.33,Tomomi Jiena Sumi,host,0,0,0,,Yeah.
+Dialogue: 0,0:01:10.15,0:01:11.00,Tomomi Jiena Sumi,host,0,0,0,,Mm-hmm, mm-hmm.
 Dialogue: 0,0:01:11.00,0:01:12.85,Kent Ito,host,0,0,0,,Yeah, so I felt even worse about it.
 Dialogue: 0,0:01:12.85,0:01:14.90,Tomomi Jiena Sumi,host,0,0,0,,I'm sorry too. But I was actually happy to see you.
-Dialogue: 0,0:01:14.90,0:01:18.00,Kent Ito,host,0,0,0,,Yeah, because I got asked about it later on LINE.
-Dialogue: 0,0:01:18.00,0:01:20.90,Kent Ito,host,0,0,0,,They were like, "Who was that?" and I said,
-Dialogue: 0,0:01:20.90,0:01:23.40,Kent Ito,host,0,0,0,,"That was Jiena-san." "Oh, okay." Neither of our companions realized
-Dialogue: 0,0:01:23.40,0:01:24.30,Kent Ito,host,0,0,0,,who the other was.
-Dialogue: 0,0:01:24.30,0:01:29.89,Tomomi Jiena Sumi,host,0,0,0,,On my end, I was like, "Uh, well... that's someone I work with in the same unit."
-Dialogue: 0,0:01:29.89,0:01:33.90,Kent Ito,host,0,0,0,,Exactly. It's confusing for the people we're with,\Nso I felt bad about that.
+Dialogue: 0,0:01:14.90,0:01:18.00,Kent Ito,host,0,0,0,,Yeah, my other coworkers asked me about it later on LINE.
+Dialogue: 0,0:01:18.00,0:01:21.01,Kent Ito,host,0,0,0,,They were like, "Who was that?" and I said,
+Dialogue: 0,0:01:21.01,0:01:22.47,Kent Ito,host,0,0,0,,"That was Jiena-san." "Oh, okay." Neither of our companions realized
+Dialogue: 0,0:01:22.47,0:01:24.30,Kent Ito,host,0,0,0,,Neither of our companions realized who the other was.
+Dialogue: 0,0:01:24.30,0:01:29.45,Tomomi Jiena Sumi,host,0,0,0,,On my end, I was like, "Uh, well... that's someone I work with in the same unit."
+Dialogue: 0,0:01:29.45,0:01:33.90,Kent Ito,host,0,0,0,,Exactly. It's confusing for the people we're with,\Nso I felt bad about that.
 Dialogue: 0,0:01:33.90,0:01:36.00,Kent Ito,host,0,0,0,,So that happened, but...
 Comment: 0,0:01:35.00,0:01:37.10,Tomomi Jiena Sumi,,0,0,0,,[autosub] Chunk boundary - review translation around this line
 Dialogue: 0,0:01:35.00,0:01:37.10,Tomomi Jiena Sumi,host,0,0,0,,Yeah, that definitely happened.
-Dialogue: 0,0:01:36.00,0:01:37.10,Kent Ito,host,0,0,0,,Yep, it's been since then.
+Dialogue: 0,0:01:36.00,0:01:37.10,Kent Ito,host,0,0,0,,Yep, so that was the last time.
 Dialogue: 0,0:01:37.10,0:01:38.40,Tomomi Jiena Sumi,host,0,0,0,,Right!
-Dialogue: 0,0:01:38.40,0:01:39.10,Kent Ito,host,0,0,0,,Looking forward to it.
+Dialogue: 0,0:01:37.60,0:01:39.10,Kent Ito,host,0,0,0,,Looking forward to it.
 Dialogue: 0,0:01:38.40,0:01:39.10,Tomomi Jiena Sumi,host,0,0,0,,Let's do this!
 Dialogue: 0,0:01:39.10,0:01:40.20,Kent Ito,host,0,0,0,,What are we even talking about?
 Dialogue: 0,0:01:40.20,0:01:43.05,Kent Ito,host,0,0,0,,Anyway, winter is in full swing now.
@@ -77,7 +77,7 @@ Dialogue: 0,0:01:44.00,0:01:44.80,Tomomi Jiena Sumi,host,0,0,0,,Oh, I've got it 
 Dialogue: 0,0:01:44.80,0:01:47.80,Kent Ito,host,0,0,0,,Well, mine is definitely on too.
 Dialogue: 0,0:01:47.20,0:01:47.80,Tomomi Jiena Sumi,host,0,0,0,,Of course.
 Dialogue: 0,0:01:47.80,0:01:53.30,Kent Ito,host,0,0,0,,I mean, last night I accidentally fell asleep without it,
-Dialogue: 0,0:01:51.04,0:01:54.60,Tomomi Jiena Sumi,host,0,0,0,,Oh, yeah?
+Dialogue: 0,0:01:51.04,0:01:53.30,Tomomi Jiena Sumi,host,0,0,0,,Oh, yeah?
 Dialogue: 0,0:01:53.30,0:01:55.80,Kent Ito,host,0,0,0,,And it was freezing.
 Dialogue: 0,0:01:54.60,0:01:55.80,Tomomi Jiena Sumi,host,0,0,0,,I bet it was.
 Dialogue: 0,0:01:55.80,0:01:57.60,Kent Ito,host,0,0,0,,I woke up in the middle of the night like, "So cold!"
