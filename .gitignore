@@ -12,6 +12,7 @@ transcript.txt
 # derived QC artifacts (regenerable)
 *_segments.png
 *.telops.json
+*.ocr.jsonl
 
 .DS_Store
 .vscode/settings.json

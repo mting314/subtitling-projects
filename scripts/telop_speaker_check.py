@@ -101,6 +101,34 @@ def read_ass(path):
     return styles, cues
 
 
+def ring_pixels(rgb, white_min=210):
+    """Telop-ring pixels of an RGB uint8 image (~960 px wide): (ys, xs, 5-degree hue bins).
+
+    Saturated pixels just outside a black stroke that itself borders white fill —
+    the white / black / colour telop design. Dark clothes and chairs fail the
+    white-fill test, so they don't count as stroke.
+    """
+    f = rgb.astype(np.int16)
+    mx, mn = f.max(axis=2), f.min(axis=2)
+    dark, white = mx < 70, mn > white_min
+    near_white = np.zeros_like(white)
+    for d in (1, 2, 3):
+        near_white |= np.roll(white, d, 0) | np.roll(white, -d, 0) | np.roll(white, d, 1) | np.roll(white, -d, 1)
+    stroke = dark & near_white
+    near_stroke = np.zeros_like(stroke)
+    for d in (2, 3, 4, 5):
+        near_stroke |= np.roll(stroke, d, 0) | np.roll(stroke, -d, 0) | np.roll(stroke, d, 1) | np.roll(stroke, -d, 1)
+    ys, xs = np.nonzero(near_stroke & ~dark & ~white & ((mx - mn) > 70))
+    if not len(xs):
+        return ys, xs, np.zeros(0, int)
+    px = f[ys, xs].astype(float)
+    r, g, b = px[:, 0], px[:, 1], px[:, 2]
+    c = px.max(1) - px.min(1)
+    top = px.max(1)
+    h = np.where(top == r, ((g - b) / c) % 6, np.where(top == g, (b - r) / c + 2, (r - g) / c + 4)) * 60
+    return ys, xs, (h // BIN).astype(int) % NBINS
+
+
 def scan(video, step, band):
     """Per frame: hue-bin pixel counts and x-extent of telop-ring candidate pixels."""
     probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -117,26 +145,10 @@ def scan(video, step, band):
         buf = proc.stdout.read(W * H * 3)
         if len(buf) < W * H * 3:
             break
-        f = np.frombuffer(buf, np.uint8).reshape(H, W, 3)[y0:].astype(np.int16)
-        mx, mn = f.max(axis=2), f.min(axis=2)
-        dark, white = mx < 70, mn > 225
-        near_white = np.zeros_like(white)
-        for d in (1, 2, 3):
-            near_white |= np.roll(white, d, 0) | np.roll(white, -d, 0) | np.roll(white, d, 1) | np.roll(white, -d, 1)
-        stroke = dark & near_white
-        near_stroke = np.zeros_like(stroke)
-        for d in (2, 3, 4, 5):
-            near_stroke |= np.roll(stroke, d, 0) | np.roll(stroke, -d, 0) | np.roll(stroke, d, 1) | np.roll(stroke, -d, 1)
-        cand = near_stroke & ~dark & ~white & ((mx - mn) > 70)
-        ys, xs = np.nonzero(cand)
+        f = np.frombuffer(buf, np.uint8).reshape(H, W, 3)[y0:]
+        _, xs, hb = ring_pixels(f)
         rec = {"t": round(n * step, 3)}
         if len(xs):
-            px = f[ys, xs].astype(float)
-            r, g, b = px[:, 0], px[:, 1], px[:, 2]
-            c = px.max(1) - px.min(1)
-            top = px.max(1)
-            h = np.where(top == r, ((g - b) / c) % 6, np.where(top == g, (b - r) / c + 2, (r - g) / c + 4)) * 60
-            hb = (h // BIN).astype(int) % NBINS
             cnt = np.bincount(hb, minlength=NBINS)
             x0 = np.full(NBINS, W)
             x1 = np.full(NBINS, -1)
@@ -175,7 +187,31 @@ def calibrate(frames, init, max_dist):
     return centres
 
 
-def frame_speaker(fr, centres, max_dist, min_px, min_width):
+def load_scan(video, step, band, rescan=False):
+    """Frame scan from the <video>.telops.json cache, scanning (and caching) if needed."""
+    cache = video.with_name(video.name + ".telops.json")
+    if cache.exists() and not rescan:
+        data = json.loads(cache.read_text())
+        if data.get("step") == step and data.get("band") == band:
+            return data
+    print(f"scanning {video.name} every {step}s ...", file=sys.stderr)
+    data = scan(video, step, band)
+    cache.write_text(json.dumps(data))
+    return data
+
+
+def speaker_groups(styles):
+    """{speaker: outline rgb} — styles grouped by the name before ' - ', base style wins."""
+    groups = {}
+    for name, rgb in styles.items():
+        base = name.split(" - ")[0]
+        if base == name or base not in groups:
+            groups[base] = rgb
+    return groups
+
+
+def frame_rings(fr, centres, max_dist):
+    """{speaker: [ring px, x0, x1]} for one scanned frame (x at 960 wide)."""
     agg = {}
     for i, c, x0, x1 in fr.get("bins", []):
         hue = (i + 0.5) * BIN
@@ -186,6 +222,11 @@ def frame_speaker(fr, centres, max_dist, min_px, min_width):
         a[0] += c
         a[1] = min(a[1], x0)
         a[2] = max(a[2], x1)
+    return agg
+
+
+def frame_speaker(fr, centres, max_dist, min_px, min_width):
+    agg = frame_rings(fr, centres, max_dist)
     if not agg:
         return None
     best = max(agg, key=lambda k: agg[k][0])
@@ -216,11 +257,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     styles, cues = read_ass(args.ass)
-    groups = {}
-    for name, rgb in styles.items():
-        base = name.split(" - ")[0]
-        if base == name or base not in groups:
-            groups[base] = rgb
+    groups = speaker_groups(styles)
     if args.speakers:
         wanted = [s.strip() for s in args.speakers.split(",")]
         missing = [s for s in wanted if s not in groups]
@@ -233,16 +270,7 @@ def main(argv=None):
         k, v = o.split("=", 1)
         init[k] = float(v)
 
-    cache = args.video.with_name(args.video.name + ".telops.json")
-    data = None
-    if cache.exists() and not args.rescan:
-        data = json.loads(cache.read_text())
-        if data.get("step") != args.step or data.get("band") != args.band:
-            data = None
-    if data is None:
-        print(f"scanning {args.video.name} every {args.step}s ...", file=sys.stderr)
-        data = scan(args.video, args.step, args.band)
-        cache.write_text(json.dumps(data))
+    data = load_scan(args.video, args.step, args.band, args.rescan)
     frames = data["frames"]
 
     centres = calibrate(frames, init, args.max_dist)
