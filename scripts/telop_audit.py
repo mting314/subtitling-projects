@@ -17,6 +17,9 @@ and sorts every Japanese text it finds into:
               5+ readings spread over that long (logos, ribbons, watermarks — whatever the
               OCR misreads them as), is collapsed into one PERSISTENT line.
 
+A speech telop must also leave within --max-telop seconds: static card or frame art can
+share a speaker's colour but stays up for minutes.
+
 Text with fewer than 2 kana/kanji (logos in English, OCR noise) is ignored. Readings of
 the same text in the same place within 2 s are merged into one item.
 
@@ -153,6 +156,7 @@ def main(argv=None):
     ap.add_argument("--max-dist", type=float, default=15, help="max hue distance (deg) to a speaker")
     ap.add_argument("--min-conf", type=float, default=0.6, help="drop OCR readings below this confidence")
     ap.add_argument("--persistent", type=float, default=120, help="seconds on screen to mark an item persistent")
+    ap.add_argument("--max-telop", type=float, default=30, help="longest a talk telop stays up (seconds)")
     ap.add_argument("--crops", type=Path, help="write a crop PNG of every flagged item here")
     ap.add_argument("--json", type=Path, help="write the full item list here")
     ap.add_argument("--all", action="store_true", help="also list speech and covered items")
@@ -209,7 +213,9 @@ def main(argv=None):
         if it["n"] < 2 and len(it["key"]) < 4:
             continue  # one-off short reading: almost always OCR noise
         text = max(it["texts"], key=it["texts"].get)
-        if it["speech"] * 2 >= it["n"]:
+        # Talk telops come and go with the line (<= 9 s in LeoNeed). Text sitting in one place for
+        # longer is card/frame artwork, even when its colours match a speaker (Sekaraji's cyan card).
+        if it["speech"] * 2 >= it["n"] and it["last"] - it["first"] + 1 <= args.max_telop:
             kind = "speech" if it["subbed"] * 2 >= it["n"] else "SPEECH-NO-SUB"
         elif it["covered"] * 2 >= it["n"]:
             kind = "covered"

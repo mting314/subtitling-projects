@@ -13,6 +13,7 @@ transcript.txt
 *_segments.png
 *.telops.json
 *.ocr.jsonl
+*.voice.npz
 
 .DS_Store
 .vscode/settings.json
@@ -39,3 +40,6 @@ concat.txt
 *_keyframes.log
 *.checkpoint.json
 *.error.txt
+
+# local model/cache downloads
+.cache/
